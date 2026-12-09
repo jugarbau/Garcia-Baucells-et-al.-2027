@@ -2,8 +2,6 @@
 
 MATLAB code for detecting, segmenting, and quantifying centrosomes from spinning-disk confocal image sequences of *C. elegans* embryos expressing GFP:SPD-5.
 
-This folder corresponds to the "Analysis of Spinning Disk Confocal Centrosome Image Sequences" section of the manuscript (Methods).
-
 ## Purpose
 
 This code identifies the centrosome midplane, segments centrosomes in 2D and 3D using Otsu's method, extracts morphological and intensity properties, resolves closely spaced centrosomes via watershed, and excludes out-of-focus or truncated centrosomes. It also performs radial intensity profiling to assess centrosome size independently of intensity thresholding, by generating concentric elliptical rings centered on the segmented centroid, fitting the mirrored radial profile with a Gaussian, and converting the full-width half-maximum (FWHM) to a physical radius.
@@ -94,7 +92,7 @@ Key parameters are set at the top of each script:
 
 ## Reference
 
-See the manuscript Methods section "Centrosome segmentation" and Supplementary Fig. S1 for the validation of 2D segmentation against radial profiling and 3D segmentation.
+See the manuscript Methods section "Analysis of Spinning Disk Confocal Centrosome Image Sequences" and Supplementary Fig. S1 for the validation of 2D segmentation against radial profiling and 3D segmentation.
 
 If you use this code in your work, please cite the associated manuscript:
 
