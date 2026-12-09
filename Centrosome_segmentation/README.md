@@ -87,7 +87,7 @@ Key parameters are set at the top of each script:
 
 ## Notes and caveats
 
-- 'posterior_coordinates' is called with the loop variable 'i' left over from the previous loop (equal to 'NSequences'). This is intended to use the last sequence.
+- 'posterior_coordinates' is called with the loop variable 'i' left over from the previous loop (equal to 'NSequences'). This is intentional: the posterior is identified from the last sequence, in which the asymmetric division becomes visible and the user can define the posterior coordinates.
 - The 'Results_background' existence check uses '~isempty' on a path string, which is always true. Confirm the intended behavior if background results are missing.
 - Watershed is applied only to the 2D midplane; 3D parameters are retained only when 2D and 3D detect the same number of centrosomes.
 - Excluded centrosomes are set to 'NaN' across all 2D and 3D measurements.
