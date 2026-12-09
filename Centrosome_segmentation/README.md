@@ -18,7 +18,7 @@ Each 'Seq' folder must contain at least the following:
 
 At least one 'Seq' folder must contain a synchronization text file specifying the reference frame number as a bare integer (for example, '24' for cytokinesis onset at frame 24). The reference timepoint is passed to the code as a string and must be one of the following: 'CytokinesisOnset', 'MalePermeabilization', or 'ChromosomeDecondensation'. This string must also appear in the name of the synchronization text file (for example, 'CytokinesisOnset.txt'), since the code identifies the file by matching this name.
 
-## Functions called
+## Functions
 
 The entry point is 'centrosomeConfocalAnalysis', which calls 'define_parameters' and then 'processCentrosomeImages'. The functions called by each script, in order, are:
 
