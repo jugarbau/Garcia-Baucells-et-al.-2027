@@ -77,7 +77,7 @@ Key parameters are set at the top of each script:
 
 - MATLAB R2021b or later
 - Image Processing Toolbox ('regionprops', 'imbinarize', 'bwdist', 'watershed', 'bwperim', 'multithresh', 'poly2mask', 'fspecial', 'imfilter')
-- Statistics and Machine Learning Toolbox ('pdist', 'fitlm' if used downstream)
+- Statistics and Machine Learning Toolbox ('pdist')
 
 ## How to run
 
