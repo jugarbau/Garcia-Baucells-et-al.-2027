@@ -96,10 +96,16 @@ Key parameters are set at the top of each script:
 
 See the manuscript Methods section "Centrosome segmentation" and Supplementary Fig. S1 for the validation of 2D segmentation against radial profiling and 3D segmentation.
 
+If you use this code in your work, please cite the associated manuscript:
+
+Garcia Baucells, J. et al. *Centrosome Softening as a Mechanical Adaptation for Mitosis*. bioRxiv (2025). doi: 10.1101/2025.09.09.675178
+
+Raw imaging data used in this study has been deposited in the BioImage Archive under accession S-BIAD1234. All other data are included in the manuscript and/or supporting information.
+
 ## License
 
 MIT (code). Data: CC BY 4.0.
 
 ## Author
 
-Julia Garcia Baucells, 2021
+Júlia Garcia Baucells, 2021
