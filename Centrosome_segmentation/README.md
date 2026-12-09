@@ -2,8 +2,6 @@
 
 MATLAB code for detecting, segmenting, and quantifying centrosomes from spinning-disk confocal image sequences of *C. elegans* embryos expressing GFP:SPD-5.
 
-This folder corresponds to the "Analysis of Spinning Disk Confocal Centrosome Image Sequences" section of the manuscript (Methods).
-
 ## Purpose
 
 This code identifies the centrosome midplane, segments centrosomes in 2D and 3D using Otsu's method, extracts morphological and intensity properties, resolves closely spaced centrosomes via watershed, and excludes out-of-focus or truncated centrosomes. It also performs radial intensity profiling to assess centrosome size independently of intensity thresholding, by generating concentric elliptical rings centered on the segmented centroid, fitting the mirrored radial profile with a Gaussian, and converting the full-width half-maximum (FWHM) to a physical radius.
@@ -20,7 +18,7 @@ Each 'Seq' folder must contain at least the following:
 
 At least one 'Seq' folder must contain a synchronization text file specifying the reference frame number as a bare integer (for example, '24' for cytokinesis onset at frame 24). The reference timepoint is passed to the code as a string and must be one of the following: 'CytokinesisOnset', 'MalePermeabilization', or 'ChromosomeDecondensation'. This string must also appear in the name of the synchronization text file (for example, 'CytokinesisOnset.txt'), since the code identifies the file by matching this name.
 
-## Functions called
+## Functions
 
 The entry point is 'centrosomeConfocalAnalysis', which calls 'define_parameters' and then 'processCentrosomeImages'. The functions called by each script, in order, are:
 
@@ -77,7 +75,7 @@ Key parameters are set at the top of each script:
 
 - MATLAB R2021b or later
 - Image Processing Toolbox ('regionprops', 'imbinarize', 'bwdist', 'watershed', 'bwperim', 'multithresh', 'poly2mask', 'fspecial', 'imfilter')
-- Statistics and Machine Learning Toolbox ('pdist', 'fitlm' if used downstream)
+- Statistics and Machine Learning Toolbox ('pdist')
 
 ## How to run
 
@@ -94,13 +92,13 @@ Key parameters are set at the top of each script:
 
 ## Reference
 
-See the manuscript Methods section "Centrosome segmentation" and Supplementary Fig. S1 for the validation of 2D segmentation against radial profiling and 3D segmentation.
+See the manuscript Methods section "Analysis of Spinning Disk Confocal Centrosome Image Sequences" and Supplementary Fig. S1 for the validation of 2D segmentation against radial profiling and 3D segmentation.
 
 If you use this code in your work, please cite the associated manuscript:
 
 Garcia Baucells, J. et al. *Centrosome Softening as a Mechanical Adaptation for Mitosis*. bioRxiv (2025). doi: 10.1101/2025.09.09.675178
 
-Raw imaging data used in this study has been deposited in the BioImage Archive under accession S-BIAD1234. All other data are included in the manuscript and/or supporting information.
+Raw imaging data used in this study has been deposited in the BioImage Archive under accession S-BIAD1234.
 
 ## License
 
