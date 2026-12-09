@@ -97,8 +97,7 @@ See the manuscript Methods section "Analysis of Spinning Disk Confocal Centrosom
 If you use this code in your work, please cite the associated manuscript:
 
 Garcia Baucells, J. et al. *Centrosome Softening as a Mechanical Adaptation for Mitosis*. bioRxiv (2025). doi: 10.1101/2025.09.09.675178
-
-Raw imaging data used in this study has been deposited in the BioImage Archive under accession S-BIAD1234. All other data are included in the manuscript and/or supporting information.
+Raw imaging data used in this study has been deposited in the BioImage Archive under accession S-BIAD1234.
 
 ## License
 
