@@ -34,7 +34,7 @@ The main entry point is 'processCentrosomeImages.m', which loops over movie sequ
 
 ### 'processCentrosomeImages.m' — driver script
 
-1. Locates sequence folders and determines the developmental-stage scaling factor 'sz_factor' from the folder name. 'sz_factor' sets the size of the square used to calculate embryo cytoplasm background, which depends on cell size and therefore on developmental stage.
+1. Locates the sequence folders and derives the scaling factor 'sz_factor' from the folder name. This factor sets the size of the square used to calculate embryo cytoplasm background, which depends on cell size and therefore on developmental stage.
 2. Determines camera background ('determine_camera_bkg') if 'Results_background' is missing.
 3. Saves processed GFP movies ('save_movie_GFP') and metadata ('save_metadata').
 4. Finds the MetaphaseOnset folder ('find_MetaphaseOnset') when the synchronization timepoint is 'CytokinesisOnset'.
