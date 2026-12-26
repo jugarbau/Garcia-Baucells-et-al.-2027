@@ -76,19 +76,15 @@ Key parameters are set at the top of each script:
 
 ## How to run
 
-1. Open MATLAB and add the repository folder (and its 'internal functions/' subfolder) to the path:
-
-       addpath('internal functions')
-
-2. Run 'Brillouin_Celegans_analysis' after editing the 'path' variable at the top of the script to point at your directory. Answer the prompt:
+1. Run 'Brillouin_Celegans_analysis' after editing the 'path' variable at the top of the script to point at your directory. Answer the prompt:
 
        Plot figures and stop at debug points? [y]es/[n]o :
 
    Choose 'n' for batch processing (masks must already exist as PNGs). Choose 'y' for interactive inspection, which opens the ROI editor when masks are missing and stops at debugger breakpoints.
 
-3. Run 'Collect_variables_centrosomes_chromosomes' with the same 'path'. It produces 'Celegans_all_samples.mat'.
+2. Run 'Collect_variables_centrosomes_chromosomes' with the same 'path'. It produces 'Celegans_all_samples.mat'.
 
-4. Run 'Plot_cellcycle_shift' from the folder containing 'Celegans_all_samples.mat'.
+3. Run 'Plot_cellcycle_shift' from the folder containing 'Celegans_all_samples.mat'.
 
 ## Notes and caveats
 
