@@ -5,8 +5,8 @@
 % synchronized time matrix, the variables are sorted, and the average centrosome signal
 % is calculated. The analysis can either retain the individual signal values or use the
 % averaged signals, and the results are saved to a MATLAB file (.mat).
-%
 % Author: Julia Garcia Baucells, 2021
+
 % close all
 clearvars -except l1 l2 
 clear 
