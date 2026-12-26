@@ -66,7 +66,7 @@ The main entry point is 'processCentrosomeImages.m', which loops over movie sequ
 
 Key parameters are set at the top of each script:
 
-- 'SquareSize_S' (midplane square, default 15 px), 'SquareSize_B' (centrosome square, default 30 px), 'SquareSize_Rescue' (default 5 px).
+- 'SquareSize_S' (midplane square, default 15 px), 'SquareSize_B' (centrosome square, default 30 px), 'SquareSize_Rescue' (default 5 px): side lengths of the square ROIs used to detect each centrosome's midplane, define the centrosome ROI, and rescue small centrosomes, respectively.
 - 'sz_factor' is derived from the folder name in 'processCentrosomeImages.m' (0.7 for two-cell, 0.4 for four-cell and later, 1 otherwise).
 - Gaussian filter: kernel size 3, σ = 1 (2D and 3D).
 - Otsu threshold via 'multithresh' on nonzero, normalized intensities.
