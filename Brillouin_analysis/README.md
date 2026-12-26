@@ -27,8 +27,8 @@ Each sample folder must contain:
       Centrosome Segmentation_after.png
       Chromosome Segmentation_after.png
 
-- The raw Brillouin data, as either '*BrillouinRawdata*.hdf5' (preferred) or '*BrillouinData.csv'.
-- A 'variables.mat' file (used as input by the aggregator; refreshed by the main script if it already exists).
+- The raw Brillouin data, as either 'BrillouinRawdata.hdf5' or 'BrillouinData.csv'.
+- A 'variables.mat' file (used as input by the aggregator).
 
 ## Functions
 
