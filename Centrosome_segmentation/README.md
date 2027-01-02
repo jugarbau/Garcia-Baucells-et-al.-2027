@@ -26,6 +26,10 @@ The entry point is 'centrosomeConfocalAnalysis', which calls 'define_parameters'
 
 **'centrosome_segmentation'**: 'AP_embryo_axis', 'extract_3D_region_properties', 'estimate_radius_from_radial_profile', 'calculate_centrosome_angles_distances', 'save_centrosome_properties', 'save_2D_centrosome_props', 'save_3D_centrosome_props', 'angle_AP_centrosomes_axis'.
 
+**'stats_centrosomes_over_time_window'**: loads the control and treated 'mean_var_results_*.mat' files, aligns the time vectors, extracts volume and integrated intensity over a selected time window, and runs a linear mixed effects model ('Volume ~ Group*Time + (1|Subject)') to quantify the group difference, percentage reduction and p-value.
+
+**'plot_centrosomes_over_time_window'**: plots centrosome volume (or integrated intensity) as mean ± std over time using 'boundedline' for the control and nocodazole datasets, for both 'ChromosomeDecondensation' and 'MalePermeabilization' reference timepoints.
+
 All of these must be on the MATLAB path.
 
 ## Workflow
@@ -58,9 +62,15 @@ The main entry point is 'processCentrosomeImages.m', which loops over movie sequ
 9. Computes centrosome-to-AP axis angles and distances ('calculate_centrosome_angles_distances', 'angle_AP_centrosomes_axis') when applicable.
 10. Calculates inter-centrosome distance using 'pdist'.
 
+### Statistics and plotting scripts
+
+**'stats_centrosomes_over_time_window.m'** and **'plot_centrosomes_over_time_window.m'** operate on the 'mean_var_results_*.mat' files produced upstream. The statistics script loads the control and treated datasets, removes invalid acquisitions ('AddTime > 180'), restricts to post-treatment exposure ('AfterNExposures'), aligns the time vectors, and fits a linear mixed effects model. The plotting script draws the same data as mean ± std bands over time ('boundedline') for the 'ChromosomeDecondensation' and 'MalePermeabilization' reference timepoints.
+
 ## Outputs
 
 'processCentrosomeImages.m' returns two structures, 'Seq2' and 'Seq3', containing per-sequence, per-timepoint, per-centrosome measurements (radius, area, volume, intensity, circularity, aspect ratio, centroid, plane distance, and angle/distance metrics). Results are saved to a '.mat' file by the calling script.
+
+'stats_centrosomes_over_time_window.m' prints the linear mixed effects model results (ANOVA, group difference, percentage reduction and p-value) to the command window. 'plot_centrosomes_over_time_window.m' produces the summary figures (mean ± std across subjects).
 
 ## Parameters
 
@@ -70,18 +80,22 @@ Key parameters are set at the top of each script:
 - 'sz_factor' is derived from the folder name in 'processCentrosomeImages.m' (0.7 for two-cell, 0.4 for four-cell and later, 1 otherwise).
 - Gaussian filter: kernel size 3, σ = 1 (2D and 3D).
 - Otsu threshold via 'multithresh' on nonzero, normalized intensities.
+- In 'stats_centrosomes_over_time_window.m' and 'plot_centrosomes_over_time_window.m': 'invalid_rows = data.AddTime > 180' excludes acquisitions where the medium exchange occurred more than 3 minutes after the reference timepoint, and 'final_idx' selects the time window used in the LME fit.
 
 ## Requirements
 
 - MATLAB R2021b or later
 - Image Processing Toolbox ('regionprops', 'imbinarize', 'bwdist', 'watershed', 'bwperim', 'multithresh', 'poly2mask', 'fspecial', 'imfilter')
 - Statistics and Machine Learning Toolbox ('pdist')
+- File Exchange: 'boundedline' (Kelly Kearney) for the mean ± std plots
 
 ## How to run
 
 1. Open MATLAB in this folder.
 2. On first run, a dialog box opens asking for the folder name pattern (e.g., 'DAM*'), camera pixel size (µm), time frame between images (sec), focal shift correction factor, Z-spacing factor (µm), number of Z steps, objective magnification, figure plotting ('on' or 'off'), and synchronization timepoint ('CytokinesisOnset', 'MalePermeabilization', or 'ChromosomeDecondensation'). These values are saved to 'predefined_params.mat' and loaded automatically on subsequent runs; delete that file to enter new values.
 3. Run 'processCentrosomeImages'. Set 'fig_str' to 'off' for batch processing or 'on' for interactive inspection (which enables 'dbstop' points).
+4. Run 'stats_centrosomes_over_time_window' to quantify the group difference over the chosen window.
+5. Run 'plot_centrosomes_over_time_window' to generate the mean ± std plots.
 
 ## Notes and caveats
 
@@ -89,6 +103,7 @@ Key parameters are set at the top of each script:
 - The 'Results_background' existence check uses '~isempty' on a path string, which is always true. Confirm the intended behavior if background results are missing.
 - Watershed is applied only to the 2D midplane; 3D parameters are retained only when 2D and 3D detect the same number of centrosomes.
 - Excluded centrosomes are set to 'NaN' across all 2D and 3D measurements.
+- In the statistics and plotting scripts, the 'invalid_rows' block ('AddTime > 180') should be commented out for non-acute drug treatment datasets.
 
 ## Reference
 
